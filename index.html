@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>السيرة الذاتية - فتحي عبد اللطيف عبد اللطيف</title>
+
+<style>
+:root {
+    --primary: #12345a;
+    --secondary: #1769aa;
+    --light: #eef4fa;
+    --text: #263445;
+    --muted: #64748b;
+    --border: #dce5ee;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #e9eef4;
+    color: var(--text);
+    font-family: Tahoma, Arial, sans-serif;
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #fff;
+    box-shadow: 0 5px 25px rgba(0,0,0,.10);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.actions {
+    max-width: 900px;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.actions button {
+    border: 0;
+    border-radius: 6px;
+    padding: 11px 22px;
+    background: var(--secondary);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.actions button:hover {
+    background: var(--primary);
+}
+
+.header {
+    background: linear-gradient(120deg, #102d4e, #1769aa);
+    color: white;
+    padding: 30px 35px;
+}
+
+.header h1 {
+    margin: 0 0 5px;
+    font-size: 29px;
+    font-weight: bold;
+}
+
+.header h2 {
+    margin: 0 0 18px;
+    font-size: 17px;
+    font-weight: normal;
+    color: #d9eaff;
+}
+
+.contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    font-size: 13px;
+    color: #f1f6fc;
+}
+
+.content {
+    padding: 28px 35px;
+}
+
+.section {
+    margin-bottom: 24px;
+}
+
+.section-title {
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: bold;
+    border-right: 4px solid var(--secondary);
+    padding-right: 10px;
+    margin-bottom: 13px;
+}
+
+.summary {
+    text-align: justify;
+    font-size: 14px;
+    margin: 0;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+}
+
+.skill-box {
+    background: var(--light);
+    border: 1px solid #e1eaf3;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.experience {
+    margin-bottom: 17px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+.experience:last-child {
+    border-bottom: 0;
+}
+
+.job-heading {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.job-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.job-date {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: bold;
+}
+
+.company {
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+ul {
+    margin: 5px 0 0;
+    padding-right: 20px;
+}
+
+li {
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+.project-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.project-card {
+    background: #f7f9fc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 11px 13px;
+}
+
+.project-card h4 {
+    color: var(--primary);
+    margin: 0 0 5px;
+    font-size: 13px;
+}
+
+.project-card p {
+    margin: 0;
+    font-size: 12px;
+}
+
+.education-item {
+    padding: 9px 12px;
+    margin-bottom: 8px;
+    background: #f7f9fc;
+    border-right: 3px solid var(--secondary);
+    font-size: 13px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+}
+
+.info-box {
+    background: var(--light);
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 13px;
+}
+
+.footer {
+    text-align: center;
+    padding: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    border-top: 1px solid var(--border);
+}
+
+/* إعدادات الطباعة بمقاس A4 */
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+    html, body {
+        width: 210mm;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        font-size: 10.5pt;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .actions {
+        display: none !important;
+    }
+
+    .container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+        overflow: visible;
+    }
+
+    .header {
+        padding: 18px 25px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .header h2 {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .contact {
+        font-size: 10px;
+        gap: 5px 15px;
+    }
+
+    .content {
+        padding: 15px 22px;
+    }
+
+    .section {
+        margin-bottom: 16px;
+    }
+
+    .section-title {
+        font-size: 15px;
+        margin-bottom: 9px;
+    }
+
+    .summary {
+        font-size: 11px;
+    }
+
+    .skills-grid,
+    .project-list,
+    .info-grid {
+        gap: 8px;
+    }
+
+    .skill-box,
+    .project-card,
+    .education-item,
+    .info-box {
+        padding: 7px 9px;
+        font-size: 10px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .experience {
+        break-inside: auto;
+        page-break-inside: auto;
+        margin-bottom: 12px;
+        padding-bottom: 9px;
+    }
+
+    .job-title {
+        font-size: 12px;
+    }
+
+    .job-date,
+    .company {
+        font-size: 10px;
+    }
+
+    li {
+        font-size: 10px;
+        margin-bottom: 2px;
+    }
+
+    .project-card h4 {
+        font-size: 11px;
+    }
+
+    .project-card p {
+        font-size: 10px;
+    }
+
+    .footer {
+        font-size: 9pt;
+    }
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 8px;
+    }
+
+    .header {
+        padding: 22px 18px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .content {
+        padding: 20px 16px;
+    }
+
+    .skills-grid,
+    .project-list,
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .job-heading {
+        flex-direction: column;
+    }
+
+    .actions {
+        padding: 0 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="actions">
+    <button onclick="window.print()">طباعة السيرة الذاتية / حفظ PDF</button>
+</div>
+
+<div class="container">
+
+    <header class="header">
+        <h1>فتحي عبد اللطيف عبد اللطيف</h1>
+        <h2>أخصائي تقنية المعلومات والدعم الفني | IT Support & Information Technology Specialist</h2>
+
+        <div class="contact">
+            <span>📍 حفر الباطن، المملكة العربية السعودية</span>
+            <span>📞 0590599161</span>
+            <span>✉️ fathyabdoo@yahoo.com</span>
+            <span>🎂 21 مارس 1984</span>
+        </div>
+    </header>
+
+    <main class="content">
+
+        <section class="section">
+            <h3 class="section-title">الملخص المهني</h3>
+            <p class="summary">
+                أخصائي تقنية معلومات ودعم فني بخبرة مهنية متنوعة في مجال تقنية المعلومات،
+                تشمل الدعم الفني وصيانة أجهزة الكمبيوتر والبرمجيات، وإعداد أنظمة التشغيل
+                والشبكات المحلية، وحل المشكلات التقنية ودعم المستخدمين. يمتلك خبرة سابقة
+                في تطوير الأنظمة والتطبيقات وإدارة قواعد البيانات باستخدام Visual Basic .NET
+                وMicrosoft SQL Server وCrystal Reports، بالإضافة إلى التعامل مع الأنظمة
+                الإدارية والتطبيقات المؤسسية. يجمع بين المهارات التقنية والقدرة على تحليل
+                المشكلات وتحسين إجراءات العمل، مع اهتمام مستمر بتطوير الخبرات في مجال
+                الدعم الفني وتقنية المعلومات ودعم الأنظمة.
+            </p>
+        </section>
+
+        <section class="section">
+            <h3 class="section-title">المهارات والكفاءات التقنية</h3>
+
+            <div class="skills-grid">
+                <div class="skill-box">الدعم الفني وتشخيص أعطال أجهزة الكمبيوتر.</div>
+                <div class="skill-box">تثبيت وإعداد Windows 10 وWindows 11.</div>
+                <div class="skill-box">تثبيت البرامج والتعريفات وإعداد الأجهزة.</div>
+                <div class="skill-box">إعداد الشبكات المحلية LAN.</div>
+                <div class="skill-box">مشاركة الملفات والطابعات عبر الشبكة.</div>
+                <div class="skill-box">صيانة الطابعات وأجهزة الشبكات.</div>
+                <div class="skill-box">الدعم الفني عن بُعد باستخدام AnyDesk وRemote Desktop.</div>
+                <div class="skill-box">استكشاف مشكلات أنظمة التشغيل والبرمجيات.</div>
+                <div class="skill-box">دعم التطبيقات والأنظمة الإدارية.</div>
+                <div class="skill-box">تحليل المشكلات التقنية وتحديد أسبابها.</div>
+                <div class="skill-box">Microsoft SQL Server وإدارة قواعد البيانات.</div>
+                <div class="skill-box">Visual Studio وتطوير التطبيقات باستخدام VB.NET.</div>
+                <div class="skill-box">Crystal Reports وإعداد التقارير.</div>
+                <div class="skill-box">Microsoft Office وPhotoshop CS.</div>
+                <div class="skill-box">التعامل مع نظام KWENTRA الإداري.</div>
+                <div class="skill-box">توثيق المشكلات ومتابعة الحلول ودعم المستخدمين.</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h3 class="section-title">الخبرات المهنية</h3>
+
+            <div class="experience">
+                <div class="job-heading">
+                    <span class="job-title">أخصائي دعم فني</span>
+                    <span class="job-date">يونيو 2025 – حتى الآن</span>
+                </div>
+                <div class="company">شركة المحمود للكمبيوتر – المملكة العربية السعودية</div>
+                <ul>
+                    <li>تقديم الدعم الفني للعملاء ومساعدتهم في حل المشكلات التقنية.</li>
+                    <li>تشخيص أعطال أجهزة الكمبيوتر والمعدات والبرمجيات.</li>
+                    <li>تنفيذ أعمال الصيانة واستكشاف الأعطال وإصلاحها.</li>
+                    <li>المساعدة في إعداد الأجهزة والبرامج وتقديم الدعم الفني للمستخدمين.</li>
+                </ul>
+            </div>
+
+            <div class="experience">
+                <div class="job-heading">
+                    <span class="job-title">منسق طلبات وخدمات إدارية (Order & Administrative Services Coordinator)</span>
+                    <span class="job-date">سبتمبر 2023 – أبريل 2024</span>
+                </div>
+                <div class="company">فندق أمفوراس أكوا</div>
+                <ul>
+                    <li>استقبال وإدخال ومتابعة طلبات النزلاء من خلال نظام KWENTRA.</li>
+                    <li>تحديث بيانات الطلبات ومتابعة حالتها والتأكد من دقة المعلومات.</li>
+                    <li>التنسيق مع خدمة الغرف والأقسام المعنية لتنفيذ الطلبات.</li>
+                    <li>متابعة السجلات والبيانات الإدارية المرتبطة بالخدمات.</li>
+                </ul>
+            </div>
+
+            <div class="experience">
+                <div class="job-heading">
+                    <span class="job-title">موظف إداري</span>
+                    <span class="job-date">أغسطس 2018 – يناير 2023</span>
+                </div>
+                <div class="company">شركة شعاع للخدمات العامة</div>
+                <ul>
+                    <li>متابعة التقارير والمستندات والبيانات المتعلقة بالعمل.</li>
+                    <li>متابعة قراءات عدادات الكهرباء والتحقق من صحة البيانات قبل الفوترة.</li>
+                    <li>استخدام النظام الإداري الخاص بشركة الكهرباء في متابعة الإجراءات.</li>
+                    <li>تنظيم السجلات والتقارير ومراجعة البيانات لضمان دقتها.</li>
+                </ul>
+            </div>
+
+            <div class="experience">
+                <div class="job-heading">
+                    <span class="job-title">مطور أنظمة</span>
+                    <span class="job-date">فبراير 2007 – سبتمبر 2015</span>
+                </div>
+                <div class="company">بلدية محافظة حفر الباطن</div>
+                <ul>
+                    <li>تطوير التطبيقات والأنظمة الإدارية باستخدام Visual Studio وSQL Server.</li>
+                    <li>تصميم قواعد البيانات ومعالجة البيانات وإعداد التقارير باستخدام Crystal Reports.</li>
+                    <li>تقديم الدعم الفني للمستخدمين ومتابعة مشكلات الأجهزة والبرمجيات.</li>
+                    <li>المساهمة في تطوير أنظمة إلكترونية لتحسين الإجراءات وسير العمل.</li>
+                    <li>متابعة وصيانة أجهزة الكمبيوتر والأنظمة المستخدمة داخل الإدارة.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h3 class="section-title">أبرز المشاريع والأنظمة</h3>
+
+            <div class="project-list">
+                <div class="project-card">
+                    <h4>نظام طلبات الصيانة والمعدات</h4>
+                    <p>
+                        تطوير نظام لمتابعة طلبات الصيانة والمعدات مع دعم إجراءات
+                        الاعتماد الإلكتروني ومتابعة حالة الطلبات.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <h4>نظام متابعة صيانة أجهزة الكمبيوتر</h4>
+                    <p>
+                        نظام لتنظيم ومتابعة أعمال الصيانة وتسجيل الأعطال
+                        والإجراءات المتخذة لمعالجتها.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <h4>نظام تحصيل إيرادات الأنشطة</h4>
+                    <p>
+                        تطوير تطبيق لدعم إجراءات تحصيل الإيرادات
+                        وتنظيم البيانات والتقارير المرتبطة بها.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <h4>نظام الأرشفة الإلكترونية</h4>
+                    <p>
+                        إنشاء نظام لحفظ وأرشفة المستندات إلكترونياً
+                        مع إمكانية البحث والاسترجاع والطباعة.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h3 class="section-title">المؤهلات العلمية</h3>
+
+            <div class="education-item">
+                <strong>بكالوريوس علوم الحاسب</strong>
+                – 2005 – التقدير: جيد.
+            </div>
+
+            <div class="education-item">
+                <strong>دبلوم عام في التربية – جامعة طنطا</strong>
+                – 2016 – التقدير: جيد جداً.
+            </div>
+        </section>
+
+        <section class="section">
+            <h3 class="section-title">المهارات الشخصية</h3>
+
+            <div class="info-grid">
+                <div class="info-box">تحليل المشكلات والقدرة على إيجاد الحلول.</div>
+                <div class="info-box">التواصل الفعال والعمل ضمن فريق.</div>
+                <div class="info-box">تنظيم الوقت وترتيب الأولويات.</div>
+                <div class="info-box">الدقة والاهتمام بالتفاصيل.</div>
+                <div class="info-box">القدرة على تحمل ضغط العمل.</div>
+                <div class="info-box">المرونة وسرعة التعلم والتطوير.</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h3 class="section-title">اللغات</h3>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <strong>العربية:</strong> اللغة الأم.
+                </div>
+                <div class="info-box">
+                    <strong>الإنجليزية:</strong> جيد في المحادثة والقراءة والكتابة.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        السيرة الذاتية – فتحي عبد اللطيف عبد اللطيف
+    </footer>
+
+</div>
+
+</body>
+</html>
