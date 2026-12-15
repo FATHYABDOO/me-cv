@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>السيرة الذاتية - فتحي عبد اللطيف عبد اللطيف</title>
+<title>Fathy Abdelatif - CV</title>
 
 <style>
 :root {
@@ -29,27 +29,24 @@ body {
     line-height: 1.8;
 }
 
-.container {
-    max-width: 900px;
-    margin: auto;
-    background: #fff;
-    box-shadow: 0 5px 25px rgba(0,0,0,.10);
-    border-radius: 10px;
-    overflow: hidden;
+body[dir="ltr"] {
+    font-family: Arial, Tahoma, sans-serif;
 }
 
 .actions {
     max-width: 900px;
     margin: 0 auto 15px;
     display: flex;
-    justify-content: flex-start;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
 }
 
 .actions button {
     border: 0;
     border-radius: 6px;
-    padding: 11px 22px;
+    padding: 10px 18px;
     background: var(--secondary);
     color: white;
     font-size: 14px;
@@ -58,6 +55,25 @@ body {
 
 .actions button:hover {
     background: var(--primary);
+}
+
+.language-buttons {
+    display: flex;
+    gap: 7px;
+}
+
+.language-buttons button.active {
+    background: #12345a;
+    outline: 2px solid #8abce8;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    box-shadow: 0 5px 25px rgba(0,0,0,.10);
+    border-radius: 10px;
+    overflow: hidden;
 }
 
 .header {
@@ -69,7 +85,6 @@ body {
 .header h1 {
     margin: 0 0 5px;
     font-size: 29px;
-    font-weight: bold;
 }
 
 .header h2 {
@@ -99,8 +114,8 @@ body {
     color: var(--primary);
     font-size: 18px;
     font-weight: bold;
-    border-right: 4px solid var(--secondary);
-    padding-right: 10px;
+    border-inline-start: 4px solid var(--secondary);
+    padding-inline-start: 10px;
     margin-bottom: 13px;
 }
 
@@ -163,7 +178,7 @@ body {
 
 ul {
     margin: 5px 0 0;
-    padding-right: 20px;
+    padding-inline-start: 22px;
 }
 
 li {
@@ -199,7 +214,7 @@ li {
     padding: 9px 12px;
     margin-bottom: 8px;
     background: #f7f9fc;
-    border-right: 3px solid var(--secondary);
+    border-inline-start: 3px solid var(--secondary);
     font-size: 13px;
 }
 
@@ -224,7 +239,58 @@ li {
     border-top: 1px solid var(--border);
 }
 
-/* إعدادات الطباعة بمقاس A4 */
+[hidden] {
+    display: none !important;
+}
+
+/* English layout */
+body[dir="ltr"] .contact {
+    direction: ltr;
+}
+
+body[dir="ltr"] .job-heading {
+    direction: ltr;
+}
+
+body[dir="ltr"] ul {
+    padding-left: 22px;
+    padding-right: 0;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+    body {
+        padding: 8px;
+    }
+
+    .header {
+        padding: 22px 18px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .content {
+        padding: 20px 16px;
+    }
+
+    .skills-grid,
+    .project-list,
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .job-heading {
+        flex-direction: column;
+    }
+
+    .actions {
+        padding: 0 5px;
+    }
+}
+
+/* A4 Print */
 @page {
     size: A4 portrait;
     margin: 12mm;
@@ -235,7 +301,7 @@ li {
         width: 210mm;
         margin: 0;
         padding: 0;
-        background: #fff;
+        background: white;
         font-size: 10.5pt;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
@@ -338,247 +404,414 @@ li {
         font-size: 9pt;
     }
 }
-
-@media (max-width: 650px) {
-    body {
-        padding: 8px;
-    }
-
-    .header {
-        padding: 22px 18px;
-    }
-
-    .header h1 {
-        font-size: 23px;
-    }
-
-    .content {
-        padding: 20px 16px;
-    }
-
-    .skills-grid,
-    .project-list,
-    .info-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .job-heading {
-        flex-direction: column;
-    }
-
-    .actions {
-        padding: 0 5px;
-    }
-}
 </style>
 </head>
 
-<body>
+<body dir="rtl">
 
 <div class="actions">
-    <button onclick="window.print()">طباعة السيرة الذاتية / حفظ PDF</button>
+    <div class="language-buttons">
+        <button id="arabicBtn" class="active" onclick="setLanguage('ar')">
+            العربية
+        </button>
+        <button id="englishBtn" onclick="setLanguage('en')">
+            English
+        </button>
+    </div>
+
+    <button onclick="window.print()" id="printBtn">
+        طباعة / حفظ PDF
+    </button>
 </div>
 
 <div class="container">
 
-    <header class="header">
-        <h1>فتحي عبد اللطيف عبد اللطيف</h1>
-        <h2>أخصائي تقنية المعلومات والدعم الفني | IT Support & Information Technology Specialist</h2>
+    <!-- Arabic CV -->
+    <div id="arabicCV" lang="ar" dir="rtl">
 
-        <div class="contact">
-            <span>📍 حفر الباطن، المملكة العربية السعودية</span>
-            <span>📞 0590599161</span>
-            <span>✉️ fathyabdoo@yahoo.com</span>
-            <span>🎂 21 مارس 1984</span>
-        </div>
-    </header>
+        <header class="header">
+            <h1>فتحي عبد اللطيف عبد اللطيف</h1>
+            <h2>أخصائي تقنية المعلومات والدعم الفني</h2>
 
-    <main class="content">
-
-        <section class="section">
-            <h3 class="section-title">الملخص المهني</h3>
-            <p class="summary">
-                أخصائي تقنية معلومات ودعم فني بخبرة مهنية متنوعة في مجال تقنية المعلومات،
-                تشمل الدعم الفني وصيانة أجهزة الكمبيوتر والبرمجيات، وإعداد أنظمة التشغيل
-                والشبكات المحلية، وحل المشكلات التقنية ودعم المستخدمين. يمتلك خبرة سابقة
-                في تطوير الأنظمة والتطبيقات وإدارة قواعد البيانات باستخدام Visual Basic .NET
-                وMicrosoft SQL Server وCrystal Reports، بالإضافة إلى التعامل مع الأنظمة
-                الإدارية والتطبيقات المؤسسية. يجمع بين المهارات التقنية والقدرة على تحليل
-                المشكلات وتحسين إجراءات العمل، مع اهتمام مستمر بتطوير الخبرات في مجال
-                الدعم الفني وتقنية المعلومات ودعم الأنظمة.
-            </p>
-        </section>
-
-        <section class="section">
-            <h3 class="section-title">المهارات والكفاءات التقنية</h3>
-
-            <div class="skills-grid">
-                <div class="skill-box">الدعم الفني وتشخيص أعطال أجهزة الكمبيوتر.</div>
-              
-                <div class="skill-box">إعداد الشبكات المحلية LAN.</div>
-                <div class="skill-box">مشاركة الملفات والطابعات عبر الشبكة.</div>
-                <div class="skill-box">صيانة الطابعات وأجهزة الشبكات.</div>
-                <div class="skill-box">الدعم الفني عن بُعد باستخدام AnyDesk وRemote Desktop.</div>
-                <div class="skill-box">استكشاف مشكلات أنظمة التشغيل والبرمجيات.</div>
-                <div class="skill-box">دعم التطبيقات والأنظمة الإدارية.</div>
-                <div class="skill-box">تحليل المشكلات التقنية وتحديد أسبابها.</div>
-                <div class="skill-box">Microsoft SQL Server وإدارة قواعد البيانات.</div>
-                <div class="skill-box">Visual Studio وتطوير التطبيقات باستخدام VB.NET.</div>
-                <div class="skill-box">Crystal Reports وإعداد التقارير.</div>
-                <div class="skill-box">Microsoft Office وPhotoshop CS.</div>
-                <div class="skill-box">التعامل مع نظام KWENTRA الإداري.</div>
- 		 <div class="skill-box">تثبيت وإعداد Windows 10 وWindows 11.</div>
-                <div class="skill-box">تثبيت البرامج والتعريفات وإعداد الأجهزة.</div>
-                <div class="skill-box">توثيق المشكلات ومتابعة الحلول ودعم المستخدمين.</div>
+            <div class="contact">
+                <span>📍 حفر الباطن، المملكة العربية السعودية</span>
+                <span>📞 0590599161</span>
+                <span>✉️ fathyabdoo@yahoo.com</span>
+                <span>🎂 21 مارس 1984</span>
             </div>
-        </section>
+        </header>
 
-        <section class="section">
-            <h3 class="section-title">الخبرات المهنية</h3>
+        <main class="content">
 
-            <div class="experience">
-                <div class="job-heading">
-                    <span class="job-title">أخصائي دعم فني</span>
-                    <span class="job-date">يونيو 2025 – حتى الآن</span>
+            <section class="section">
+                <h3 class="section-title">الملخص المهني</h3>
+                <p class="summary">
+                    أخصائي تقنية معلومات ودعم فني بخبرة مهنية متنوعة في مجال تقنية المعلومات،
+                    تشمل الدعم الفني وصيانة أجهزة الكمبيوتر والبرمجيات، وإعداد أنظمة التشغيل
+                    والشبكات المحلية، وحل المشكلات التقنية ودعم المستخدمين. يمتلك خبرة سابقة
+                    في تطوير الأنظمة والتطبيقات وإدارة قواعد البيانات باستخدام Visual Basic .NET
+                    وMicrosoft SQL Server وCrystal Reports، بالإضافة إلى التعامل مع الأنظمة
+                    الإدارية والتطبيقات المؤسسية. يجمع بين المهارات التقنية والقدرة على تحليل
+                    المشكلات وتحسين إجراءات العمل، مع اهتمام مستمر بتطوير الخبرات في مجال
+                    الدعم الفني وتقنية المعلومات ودعم الأنظمة.
+                </p>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">المهارات والكفاءات التقنية</h3>
+                <div class="skills-grid">
+                    <div class="skill-box">الدعم الفني وتشخيص أعطال أجهزة الكمبيوتر.</div>
+                    <div class="skill-box">تثبيت وإعداد Windows 10 وWindows 11.</div>
+                    <div class="skill-box">تثبيت البرامج والتعريفات وإعداد الأجهزة.</div>
+                    <div class="skill-box">إعداد الشبكات المحلية LAN.</div>
+                    <div class="skill-box">مشاركة الملفات والطابعات عبر الشبكة.</div>
+                    <div class="skill-box">صيانة الطابعات وأجهزة الشبكات.</div>
+                    <div class="skill-box">الدعم عن بُعد باستخدام AnyDesk وRemote Desktop.</div>
+                    <div class="skill-box">استكشاف مشكلات أنظمة التشغيل والبرمجيات.</div>
+                    <div class="skill-box">دعم التطبيقات والأنظمة الإدارية.</div>
+                    <div class="skill-box">تحليل المشكلات التقنية وتحديد أسبابها.</div>
+                    <div class="skill-box">Microsoft SQL Server وإدارة قواعد البيانات.</div>
+                    <div class="skill-box">Visual Studio وتطوير التطبيقات باستخدام VB.NET.</div>
+                    <div class="skill-box">Crystal Reports وإعداد التقارير.</div>
+                    <div class="skill-box">Microsoft Office وPhotoshop CS.</div>
+                    <div class="skill-box">التعامل مع نظام KWENTRA الإداري.</div>
+                    <div class="skill-box">توثيق المشكلات ومتابعة الحلول ودعم المستخدمين.</div>
                 </div>
-                <div class="company">شركة المحمود للكمبيوتر – المملكة العربية السعودية</div>
-                <ul>
-                    <li>تقديم الدعم الفني للعملاء ومساعدتهم في حل المشكلات التقنية.</li>
-                    <li>تشخيص أعطال أجهزة الكمبيوتر والمعدات والبرمجيات.</li>
-                    <li>تنفيذ أعمال الصيانة واستكشاف الأعطال وإصلاحها.</li>
-                    <li>المساعدة في إعداد الأجهزة والبرامج وتقديم الدعم الفني للمستخدمين.</li>
-                </ul>
-            </div>
+            </section>
 
-            <div class="experience">
-                <div class="job-heading">
-                    <span class="job-title">منسق طلبات وخدمات إدارية (Order & Administrative Services Coordinator)</span>
-                    <span class="job-date">سبتمبر 2023 – أبريل 2024</span>
+            <section class="section">
+                <h3 class="section-title">الخبرات المهنية</h3>
+
+                <div class="experience">
+                    <div class="job-heading">
+                        <span class="job-title">أخصائي دعم فني</span>
+                        <span class="job-date">يونيو 2025 – حتى الآن</span>
+                    </div>
+                    <div class="company">شركة المحمود للكمبيوتر – المملكة العربية السعودية</div>
+                    <ul>
+                        <li>تقديم الدعم الفني للعملاء ومساعدتهم في حل المشكلات التقنية.</li>
+                        <li>تشخيص أعطال أجهزة الكمبيوتر والمعدات والبرمجيات.</li>
+                        <li>تنفيذ أعمال الصيانة واستكشاف الأعطال وإصلاحها.</li>
+                        <li>المساعدة في إعداد الأجهزة والبرامج وتقديم الدعم الفني للمستخدمين.</li>
+                    </ul>
                 </div>
-                <div class="company">فندق أمفوراس أكوا</div>
-                <ul>
-                    <li>استقبال وإدخال ومتابعة طلبات النزلاء من خلال نظام KWENTRA.</li>
-                    <li>تحديث بيانات الطلبات ومتابعة حالتها والتأكد من دقة المعلومات.</li>
-                    <li>التنسيق مع خدمة الغرف والأقسام المعنية لتنفيذ الطلبات.</li>
-                    <li>متابعة السجلات والبيانات الإدارية المرتبطة بالخدمات.</li>
-                </ul>
-            </div>
 
-           <div class="experience">
-    <div class="job-heading">
-        <span class="job-title">مشرف تدقيق ومتابعة</span>
-        <span class="job-date">أغسطس 2018 – يناير 2023</span>
+                <div class="experience">
+                    <div class="job-heading">
+                        <span class="job-title">منسق طلبات وخدمات إدارية</span>
+                        <span class="job-date">سبتمبر 2023 – أبريل 2024</span>
+                    </div>
+                    <div class="company">فندق أمفوراس أكوا</div>
+                    <ul>
+                        <li>استقبال وإدخال ومتابعة طلبات النزلاء من خلال نظام KWENTRA.</li>
+                        <li>تحديث بيانات الطلبات ومتابعة حالتها والتأكد من دقة المعلومات.</li>
+                        <li>التنسيق مع خدمة الغرف والأقسام المعنية لتنفيذ الطلبات.</li>
+                        <li>متابعة السجلات والبيانات الإدارية المرتبطة بالخدمات.</li>
+                    </ul>
+                </div>
+
+                <div class="experience">
+                    <div class="job-heading">
+                        <span class="job-title">مشرف تدقيق ومتابعة</span>
+                        <span class="job-date">أغسطس 2018 – يناير 2023</span>
+                    </div>
+                    <div class="company">شركة شعاع للخدمات العامة</div>
+                    <ul>
+                        <li>استخدام البرنامج الخاص بشركة الكهرباء في متابعة الإجراءات والعمليات.</li>
+                        <li>متابعة الانحراف المعياري وتحليل أسبابه والعمل على تصحيح مساره لضمان الحصول على نتائج سليمة.</li>
+                        <li>متابعة البيانات الواردة والتحقق من صحتها ودقتها للوصول إلى أعلى مستويات الجودة.</li>
+                        <li>متابعة التقارير والمستندات والسجلات المرتبطة بسير العمل.</li>
+                    </ul>
+                </div>
+
+                <div class="experience">
+                    <div class="job-heading">
+                        <span class="job-title">مطور أنظمة</span>
+                        <span class="job-date">فبراير 2007 – سبتمبر 2015</span>
+                    </div>
+                    <div class="company">بلدية محافظة حفر الباطن</div>
+                    <ul>
+                        <li>تطوير التطبيقات والأنظمة الإدارية باستخدام Visual Studio وSQL Server.</li>
+                        <li>تصميم قواعد البيانات ومعالجة البيانات وإعداد التقارير باستخدام Crystal Reports.</li>
+                        <li>تقديم الدعم الفني للمستخدمين ومتابعة مشكلات الأجهزة والبرمجيات.</li>
+                        <li>المساهمة في تطوير أنظمة إلكترونية لتحسين الإجراءات وسير العمل.</li>
+                        <li>متابعة وصيانة أجهزة الكمبيوتر والأنظمة المستخدمة داخل الإدارة.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">أبرز المشاريع والأنظمة</h3>
+                <div class="project-list">
+                    <div class="project-card">
+                        <h4>نظام طلبات الصيانة والمعدات</h4>
+                        <p>تطوير نظام لمتابعة طلبات الصيانة والمعدات مع دعم إجراءات الاعتماد الإلكتروني ومتابعة حالة الطلبات.</p>
+                    </div>
+                    <div class="project-card">
+                        <h4>نظام متابعة صيانة أجهزة الكمبيوتر</h4>
+                        <p>نظام لتنظيم ومتابعة أعمال الصيانة وتسجيل الأعطال والإجراءات المتخذة لمعالجتها.</p>
+                    </div>
+                    <div class="project-card">
+                        <h4>نظام تحصيل إيرادات الأنشطة</h4>
+                        <p>تطوير تطبيق لدعم إجراءات تحصيل الإيرادات وتنظيم البيانات والتقارير المرتبطة بها.</p>
+                    </div>
+                    <div class="project-card">
+                        <h4>نظام الأرشفة الإلكترونية</h4>
+                        <p>إنشاء نظام لحفظ وأرشفة المستندات إلكترونياً مع إمكانية البحث والاسترجاع والطباعة.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">المؤهلات العلمية</h3>
+                <div class="education-item">
+                    <strong>بكالوريوس علوم الحاسب</strong> – 2005 – التقدير: جيد.
+                </div>
+                <div class="education-item">
+                    <strong>دبلوم عام في التربية – جامعة طنطا</strong> – 2016 – التقدير: جيد جداً.
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">المهارات الشخصية</h3>
+                <div class="info-grid">
+                    <div class="info-box">تحليل المشكلات والقدرة على إيجاد الحلول.</div>
+                    <div class="info-box">التواصل الفعال والعمل ضمن فريق.</div>
+                    <div class="info-box">تنظيم الوقت وترتيب الأولويات.</div>
+                    <div class="info-box">الدقة والاهتمام بالتفاصيل.</div>
+                    <div class="info-box">القدرة على تحمل ضغط العمل.</div>
+                    <div class="info-box">المرونة وسرعة التعلم والتطوير.</div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">اللغات</h3>
+                <div class="info-grid">
+                    <div class="info-box"><strong>العربية:</strong> اللغة الأم.</div>
+                    <div class="info-box"><strong>الإنجليزية:</strong> جيد في المحادثة والقراءة والكتابة.</div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            السيرة الذاتية – فتحي عبد اللطيف عبد اللطيف
+        </footer>
     </div>
-    <div class="company">شركة شعاع للخدمات العامة</div>
-    <ul>
-        <li>استخدام البرنامج الخاص بشركة الكهرباء في متابعة الإجراءات والعمليات.</li>
-        <li>متابعة الانحراف المعياري وتحليل أسبابه والعمل على تصحيح مساره لضمان الحصول على نتائج سليمة.</li>
-        <li>متابعة البيانات الواردة والتحقق من صحتها ودقتها للوصول إلى أعلى مستويات الجودة.</li>
-        <li>متابعة التقارير والمستندات والسجلات المرتبطة بسير العمل.</li>
-    </ul>
+
+    <!-- English CV -->
+    <div id="englishCV" lang="en" dir="ltr" hidden>
+
+        <header class="header">
+            <h1>Fathy Abdelatif Abdelatif</h1>
+            <h2>IT Support & Information Technology Specialist</h2>
+
+            <div class="contact">
+                <span>📍 Hafar Al-Batin, Saudi Arabia</span>
+                <span>📞 0590599161</span>
+                <span>✉️ fathyabdoo@yahoo.com</span>
+                <span>🎂 21 March 1984</span>
+            </div>
+        </header>
+
+        <main class="content">
+
+            <section class="section">
+                <h3 class="section-title">Professional Summary</h3>
+                <p class="summary">
+                    IT Support and Information Technology Specialist with diverse professional
+                    experience in technical support, computer hardware and software maintenance,
+                    operating system installation and configuration, local area networks, and
+                    troubleshooting technical issues. Previous experience in systems and
+                    application development, database management, and business applications
+                    using Visual Basic .NET, Microsoft SQL Server, and Crystal Reports.
+                    Combines technical expertise with problem-solving and analytical skills,
+                    with a strong interest in developing further capabilities in IT support,
+                    information technology, and application support.
+                </p>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Technical Skills</h3>
+                <div class="skills-grid">
+                    <div class="skill-box">Technical support and computer troubleshooting.</div>
+                    <div class="skill-box">Windows 10 and Windows 11 installation and configuration.</div>
+                    <div class="skill-box">Software, drivers, and hardware setup.</div>
+                    <div class="skill-box">Local Area Networks (LAN) configuration.</div>
+                    <div class="skill-box">Network file and printer sharing.</div>
+                    <div class="skill-box">Printer and network equipment maintenance.</div>
+                    <div class="skill-box">Remote support using AnyDesk and Remote Desktop.</div>
+                    <div class="skill-box">Operating system and software troubleshooting.</div>
+                    <div class="skill-box">Business application and administrative systems support.</div>
+                    <div class="skill-box">Technical problem analysis and troubleshooting.</div>
+                    <div class="skill-box">Microsoft SQL Server and database management.</div>
+                    <div class="skill-box">Visual Studio and application development using VB.NET.</div>
+                    <div class="skill-box">Crystal Reports and report generation.</div>
+                    <div class="skill-box">Microsoft Office and Photoshop CS.</div>
+                    <div class="skill-box">KWENTRA administrative system.</div>
+                    <div class="skill-box">Issue documentation, follow-up, and user support.</div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Professional Experience</h3>
+
+                <div class="experience">
+                    <div class="job-heading">
+                        <span class="job-title">Technical Support Specialist</span>
+                        <span class="job-date">June 2025 – Present</span>
+                    </div>
+                    <div class="company">Al-Mahmoud Computer Company – Saudi Arabia</div>
+                    <ul>
+                        <li>Provide technical support to customers and assist in resolving technical issues.</li>
+                        <li>Diagnose computer hardware, equipment, and software problems.</li>
+                        <li>Perform maintenance, troubleshoot faults, and implement solutions.</li>
+                        <li>Assist with device and software setup and provide user support.</li>
+                    </ul>
+                </div>
+
+                <div class="experience">
+                    <div class="job-heading">
+                        <span class="job-title">Order & Administrative Services Coordinator</span>
+                        <span class="job-date">September 2023 – April 2024</span>
+                    </div>
+                    <div class="company">Amphoras Aqua Hotel</div>
+                    <ul>
+                        <li>Receive, enter, and follow up on guest requests through the KWENTRA system.</li>
+                        <li>Update request records, monitor their status, and verify information accuracy.</li>
+                        <li>Coordinate with room service and relevant departments to fulfill guest requests.</li>
+                        <li>Maintain administrative records and service-related data.</li>
+                    </ul>
+                </div>
+
+                <div class="experience">
+                    <div class="job-heading">
+                        <span class="job-title">Audit & Follow-up Supervisor</span>
+                        <span class="job-date">August 2018 – January 2023</span>
+                    </div>
+                    <div class="company">Shoaa Public Services Company</div>
+                    <ul>
+                        <li>Use the electricity company's software to monitor procedures and operational processes.</li>
+                        <li>Monitor standard deviation, analyze its causes, and take corrective actions to ensure accurate results.</li>
+                        <li>Review incoming data and verify its accuracy and validity to achieve the highest quality standards.</li>
+                        <li>Follow up on reports, documents, and records related to workflow.</li>
+                    </ul>
+                </div>
+
+                <div class="experience">
+                    <div class="job-heading">
+                        <span class="job-title">Systems Developer</span>
+                        <span class="job-date">February 2007 – September 2015</span>
+                    </div>
+                    <div class="company">Hafar Al-Batin Municipality</div>
+                    <ul>
+                        <li>Develop administrative applications and systems using Visual Studio and SQL Server.</li>
+                        <li>Design databases, process data, and generate reports using Crystal Reports.</li>
+                        <li>Provide user support and troubleshoot hardware and software issues.</li>
+                        <li>Contribute to developing electronic systems to improve procedures and workflows.</li>
+                        <li>Monitor and maintain computers and systems used within the department.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Selected Projects & Systems</h3>
+                <div class="project-list">
+                    <div class="project-card">
+                        <h4>Maintenance and Equipment Request System</h4>
+                        <p>Developed a system to track maintenance and equipment requests, including electronic approval procedures and request status monitoring.</p>
+                    </div>
+                    <div class="project-card">
+                        <h4>Computer Maintenance Tracking System</h4>
+                        <p>A system for organizing maintenance activities, recording technical faults, and tracking corrective actions.</p>
+                    </div>
+                    <div class="project-card">
+                        <h4>Activity Revenue Collection System</h4>
+                        <p>Developed an application to support revenue collection procedures and organize related data and reports.</p>
+                    </div>
+                    <div class="project-card">
+                        <h4>Electronic Archiving System</h4>
+                        <p>Created a system for electronic document storage and archiving, with search, retrieval, and printing capabilities.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Education</h3>
+                <div class="education-item">
+                    <strong>Bachelor's Degree in Computer Science</strong> – 2005 – Grade: Good.
+                </div>
+                <div class="education-item">
+                    <strong>General Diploma in Education – Tanta University</strong> – 2016 – Grade: Very Good.
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Personal Skills</h3>
+                <div class="info-grid">
+                    <div class="info-box">Problem analysis and solution development.</div>
+                    <div class="info-box">Effective communication and teamwork.</div>
+                    <div class="info-box">Time management and prioritization.</div>
+                    <div class="info-box">Accuracy and attention to detail.</div>
+                    <div class="info-box">Ability to work under pressure.</div>
+                    <div class="info-box">Flexibility and continuous learning.</div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h3 class="section-title">Languages</h3>
+                <div class="info-grid">
+                    <div class="info-box"><strong>Arabic:</strong> Native.</div>
+                    <div class="info-box"><strong>English:</strong> Good in speaking, reading, and writing.</div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            Curriculum Vitae – Fathy Abdelatif Abdelatif
+        </footer>
+    </div>
+
 </div>
 
-            <div class="experience">
-                <div class="job-heading">
-                    <span class="job-title">مطور أنظمة</span>
-                    <span class="job-date">فبراير 2007 – سبتمبر 2015</span>
-                </div>
-                <div class="company">بلدية محافظة حفر الباطن</div>
-                <ul>
-                    <li>تطوير التطبيقات والأنظمة الإدارية باستخدام Visual Studio وSQL Server.</li>
-                    <li>تصميم قواعد البيانات ومعالجة البيانات وإعداد التقارير باستخدام Crystal Reports.</li>
-                    <li>تقديم الدعم الفني للمستخدمين ومتابعة مشكلات الأجهزة والبرمجيات.</li>
-                    <li>المساهمة في تطوير أنظمة إلكترونية لتحسين الإجراءات وسير العمل.</li>
-                    <li>متابعة وصيانة أجهزة الكمبيوتر والأنظمة المستخدمة داخل الإدارة.</li>
-                </ul>
-            </div>
-        </section>
+<script>
+function setLanguage(language) {
+    const arabicCV = document.getElementById("arabicCV");
+    const englishCV = document.getElementById("englishCV");
+    const arabicBtn = document.getElementById("arabicBtn");
+    const englishBtn = document.getElementById("englishBtn");
+    const printBtn = document.getElementById("printBtn");
 
-        <section class="section">
-            <h3 class="section-title">أبرز المشاريع والأنظمة</h3>
+    if (language === "en") {
+        arabicCV.hidden = true;
+        englishCV.hidden = false;
 
-            <div class="project-list">
-                <div class="project-card">
-                    <h4>نظام طلبات الصيانة والمعدات</h4>
-                    <p>
-                        تطوير نظام لمتابعة طلبات الصيانة والمعدات مع دعم إجراءات
-                        الاعتماد الإلكتروني ومتابعة حالة الطلبات.
-                    </p>
-                </div>
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+        document.body.dir = "ltr";
 
-                <div class="project-card">
-                    <h4>نظام متابعة صيانة أجهزة الكمبيوتر</h4>
-                    <p>
-                        نظام لتنظيم ومتابعة أعمال الصيانة وتسجيل الأعطال
-                        والإجراءات المتخذة لمعالجتها.
-                    </p>
-                </div>
+        englishBtn.classList.add("active");
+        arabicBtn.classList.remove("active");
 
-                <div class="project-card">
-                    <h4>نظام تحصيل إيرادات الأنشطة</h4>
-                    <p>
-                        تطوير تطبيق لدعم إجراءات تحصيل الإيرادات
-                        وتنظيم البيانات والتقارير المرتبطة بها.
-                    </p>
-                </div>
+        printBtn.textContent = "Print / Save PDF";
+        document.title = "Fathy Abdelatif - English CV";
+    } else {
+        englishCV.hidden = true;
+        arabicCV.hidden = false;
 
-                <div class="project-card">
-                    <h4>نظام الأرشفة الإلكترونية</h4>
-                    <p>
-                        إنشاء نظام لحفظ وأرشفة المستندات إلكترونياً
-                        مع إمكانية البحث والاسترجاع والطباعة.
-                    </p>
-                </div>
-            </div>
-        </section>
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
+        document.body.dir = "rtl";
 
-        <section class="section">
-            <h3 class="section-title">المؤهلات العلمية</h3>
+        arabicBtn.classList.add("active");
+        englishBtn.classList.remove("active");
 
-            <div class="education-item">
-                <strong>بكالوريوس علوم الحاسب</strong>
-                – 2005 – التقدير: جيد.
-            </div>
-
-            <div class="education-item">
-                <strong>دبلوم عام في التربية – جامعة طنطا</strong>
-                – 2016 – التقدير: جيد جداً.
-            </div>
-        </section>
-
-        <section class="section">
-            <h3 class="section-title">المهارات الشخصية</h3>
-
-            <div class="info-grid">
-                <div class="info-box">تحليل المشكلات والقدرة على إيجاد الحلول.</div>
-                <div class="info-box">التواصل الفعال والعمل ضمن فريق.</div>
-                <div class="info-box">تنظيم الوقت وترتيب الأولويات.</div>
-                <div class="info-box">الدقة والاهتمام بالتفاصيل.</div>
-                <div class="info-box">القدرة على تحمل ضغط العمل.</div>
-                <div class="info-box">المرونة وسرعة التعلم والتطوير.</div>
-            </div>
-        </section>
-
-        <section class="section">
-            <h3 class="section-title">اللغات</h3>
-
-            <div class="info-grid">
-                <div class="info-box">
-                    <strong>العربية:</strong> اللغة الأم.
-                </div>
-                <div class="info-box">
-                    <strong>الإنجليزية:</strong> جيد في المحادثة والقراءة والكتابة.
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="footer">
-        السيرة الذاتية – فتحي عبد اللطيف عبد اللطيف
-    </footer>
-
-</div>
+        printBtn.textContent = "طباعة / حفظ PDF";
+        document.title = "فتحي عبد اللطيف - السيرة الذاتية";
+    }
+}
+</script>
 
 </body>
 </html>
